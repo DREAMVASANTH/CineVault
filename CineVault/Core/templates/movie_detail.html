@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+
+{% block title %}
+{{ movie.title }} - Cinevalut
+{% endblock %}
+
+{% block content %}
+
+<section class="movie-detail">
+
+    <h1>{{ movie.title }}</h1>
+
+    {% if movie.poster %}
+    <img src="{{ movie.poster }}"
+         alt="{{ movie.title }}"
+         class="detail-poster">
+    {% endif %}
+
+    <p>{{ movie.description }}</p>
+
+    <div class="movie-info">
+
+        <p>
+            <strong>Genre:</strong>
+            {{ movie.genre }}
+        </p>
+
+        <p>
+            <strong>Release Year:</strong>
+            {{ movie.release_year }}
+        </p>
+
+        <p>
+            <strong>Duration:</strong>
+            {{ movie.duration }} minutes
+        </p>
+
+    </div>
+
+    {% if movie.trailer %}
+
+    <div class="trailer">
+
+        <h2>Trailer</h2>
+
+        <iframe width="800"
+                height="400"
+                src="{{ movie.trailer }}"
+                title="{{ movie.title }} Trailer"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen>
+        </iframe>
+
+    </div>
+
+    {% endif %}
+    <section class="reviews">
+
+        <h2>Reviews</h2>
+
+        {% for review in reviews %}
+
+        <div class="review-card">
+
+            <h3>{{ review.name }}</h3>
+
+            <p>
+                <strong>Rating:</strong>
+                {{ review.rating }}/5
+            </p>
+
+            <p>{{ review.comment }}</p>
+
+            <small>
+                {{ review.created_at|date:"d M Y" }}
+            </small>
+        <a href="{% url 'edit_review' review.id %}">
+            Edit
+        </a>
+
+        <a href="{% url 'delete_review' review.id %}">
+            Delete
+        </a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No reviews yet.</p>
+
+        {% endfor %}
+
+        <a href="{% url 'add_review' movie.id %}">
+            Add a Review
+        </a>
+
+    </section>
+
+
+    <a href="{% url 'home' %}">
+        ← Back to Home
+    </a>
+
+</section>
+
+{% endblock %}

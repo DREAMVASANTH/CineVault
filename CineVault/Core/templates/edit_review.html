@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Edit Review - Cinevalut
+{% endblock %}
+
+{% block content %}
+
+<section class="movie-detail">
+
+    <h1>Edit Review</h1>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Update Review
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

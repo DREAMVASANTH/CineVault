@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Search - Cinevalut
+{% endblock %}
+
+{% block content %}
+
+<section class="movies">
+
+    {% if query %}
+    <h2>Search Results for "{{ query }}"</h2>
+    {% else %}
+    <h2>Search Movies</h2>
+    {% endif %}
+
+
+    <form action="{% url 'search_movies' %}" method="GET">
+
+        <input type="text"
+               name="q"
+               value="{{ query|default:'' }}"
+               placeholder="Search movies...">
+
+        <select name="genre">
+
+            <option value="">All Genres</option>
+
+            {% for g in genres %}
+            <option value="{{ g }}">{{ g }}</option>
+            {% endfor %}
+
+        </select>
+
+        <button type="submit">Search</button>
+
+    </form>
+
+
+    <div class="movie-list">
+
+        {% for movie in movies %}
+
+        <a href="{% url 'movie_detail' movie.id %}" class="movie-link">
+
+            <div class="movie-card">
+
+                {% if movie.poster %}
+                <img src="{{ movie.poster }}"
+                     alt="{{ movie.title }}">
+                {% endif %}
+
+                <h3>{{ movie.title }}</h3>
+
+                <p>{{ movie.description }}</p>
+
+                <p>
+                    <strong>Genre:</strong>
+                    {{ movie.genre }}
+                </p>
+
+                <p>
+                    <strong>Year:</strong>
+                    {{ movie.release_year }}
+                </p>
+
+                <p>
+                    <strong>Duration:</strong>
+                    {{ movie.duration }} minutes
+                </p>
+
+            </div>
+
+        </a>
+
+        {% empty %}
+
+        <p>No movies found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

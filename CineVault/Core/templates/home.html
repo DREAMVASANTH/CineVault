@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Home - Cinevalut
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <h2>Welcome to Cinevalut</h2>
+
+    <p>
+        Discover movies, music and entertainment
+        in one place.
+    </p>
+
+</section>
+
+
+<section class="movies">
+
+    <h2>Movies</h2>
+
+    {% if movies %}
+
+    {% for movie in movies %}
+
+    <a href="{% url 'movie_detail' movie.id %}" class="movie-link">
+
+        <div class="movie-card">
+
+            {% if movie.poster %}
+            <img src="{{ movie.poster }}" alt="{{ movie.title }}">
+            {% endif %}
+
+            <h3>{{ movie.title }}</h3>
+
+            <p>{{ movie.description }}</p>
+
+            <p>
+                <strong>Genre:</strong>
+                {{ movie.genre }}
+            </p>
+
+            <p>
+                <strong>Year:</strong>
+                {{ movie.release_year }}
+            </p>
+
+            <p>
+                <strong>Duration:</strong>
+                {{ movie.duration }} minutes
+            </p>
+
+        </div>
+
+    </a>
+
+    {% endfor %}
+
+
+
+    {% else %}
+
+    <p>No movies available.</p>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
