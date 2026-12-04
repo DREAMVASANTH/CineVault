@@ -7,53 +7,15 @@ Movies - Cinevalut
 {% block content %}
 
 <section class="movies">
-
-    <h2>All Movies</h2>
+    <h2>All movies</h2>
 
     <div class="movie-list">
-
         {% for movie in movies %}
-
-        <a href="{% url 'movie_detail' movie.id %}" class="movie-link">
-
-            <div class="movie-card">
-
-                {% if movie.poster %}
-                <img src="{{ movie.poster }}"
-                     alt="{{ movie.title }}">
-                {% endif %}
-
-                <h3>{{ movie.title }}</h3>
-
-                <p>{{ movie.description }}</p>
-
-                <p>
-                    <strong>Genre:</strong>
-                    {{ movie.genre }}
-                </p>
-
-                <p>
-                    <strong>Year:</strong>
-                    {{ movie.release_year }}
-                </p>
-
-                <p>
-                    <strong>Duration:</strong>
-                    {{ movie.duration }} minutes
-                </p>
-
-            </div>
-
-        </a>
-
+        {% include '_movie_card.html' %}
         {% empty %}
-
-        <p>No movies available.</p>
-
+        <p class="empty">No movies available yet.</p>
         {% endfor %}
-
     </div>
-
 </section>
 
 {% endblock %}

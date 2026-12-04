@@ -36,9 +36,21 @@
     <Compile Include="Core\forms.py">
       <SubType>Code</SubType>
     </Compile>
+    <Compile Include="Core\management\commands\import_movies.py">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Core\management\commands\__init__.py">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Core\management\__init__.py">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Core\migrations\__init__.py" />
     <Compile Include="Core\models.py" />
     <Compile Include="Core\tests.py" />
+    <Compile Include="Core\tmdb.py">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Core\urls.py">
       <SubType>Code</SubType>
     </Compile>
@@ -60,19 +72,27 @@
     <Content Include="Core\templates\edit_review.html" />
     <Content Include="Core\templates\home.html" />
     <Content Include="Core\templates\movies.html" />
+    <Content Include="Core\templates\partials\movie_card.html" />
+    <Content Include="Core\templates\_movie_card.html" />
     <Content Include="Core\templates\movie_detail.html" />
     <Content Include="Core\templates\search.html" />
+    <Content Include=".env">
+      <SubType>Code</SubType>
+    </Content>
     <Content Include="requirements.txt" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="CineVault\" />
     <Folder Include="Core\" />
+    <Folder Include="Core\management\commands\" />
     <Folder Include="Core\migrations\" />
+    <Folder Include="Core\management\" />
     <Folder Include="Core\static\" />
     <Folder Include="Core\static\core\" />
     <Folder Include="Core\static\core\css\" />
     <Folder Include="Core\templates\" />
     <Folder Include="Core\templates\Core\" />
+    <Folder Include="Core\templates\partials\" />
   </ItemGroup>
   <ItemGroup>
     <Interpreter Include="env\">

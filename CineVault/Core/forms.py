@@ -7,13 +7,14 @@ class ReviewForm(forms.ModelForm):
     class Meta:
         model = Review
         fields = ['name', 'rating', 'comment']
-
-    def clean_rating(self):
-        rating = self.cleaned_data['rating']
-
-        if rating < 1 or rating > 5:
-            raise forms.ValidationError(
-                "Rating must be between 1 and 5."
-            )
-
-        return rating
+        labels = {
+            'name': 'Your name',
+            'rating': 'Rating (1 to 5)',
+            'comment': 'Your review',
+        }
+        widgets = {
+            'name': forms.TextInput(attrs={'placeholder': 'Name shown with your review'}),
+            'rating': forms.NumberInput(attrs={'min': 1, 'max': 5}),
+            'comment': forms.Textarea(attrs={'rows': 5, 'placeholder': 'What did you think?'}),
+        }
+ 

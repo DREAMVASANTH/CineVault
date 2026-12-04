@@ -1,35 +1,29 @@
 {% extends 'base.html' %}
 
 {% block title %}
-Delete Review - Cinevalut
+Delete review - Cinevalut
 {% endblock %}
 
 {% block content %}
 
-<section class="movie-detail">
+<section class="form-page">
 
-    <h1>Delete Review</h1>
+    <h1>Delete this review?</h1>
 
-    <p>
-        Are you sure you want to delete the review by
-        <strong>{{ review.name }}</strong>?
-    </p>
+    <div class="form-card">
+        <p>
+            The review by <strong>{{ review.name }}</strong> on
+            <strong>{{ review.movie.title }}</strong> will be removed for good.
+        </p>
 
-    <form method="POST">
-
-        {% csrf_token %}
-
-        <button type="submit">
-            Yes, Delete
-        </button>
-
-    </form>
-
-    <br>
-
-    <a href="{% url 'movie_detail' review.movie.id %}">
-        Cancel
-    </a>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="button-row">
+                <button type="submit" class="btn btn-danger">Delete review</button>
+                <a href="{% url 'movie_detail' review.movie.id %}" class="btn btn-ghost">Keep it</a>
+            </div>
+        </form>
+    </div>
 
 </section>
 

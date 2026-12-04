@@ -6,67 +6,46 @@ Home - Cinevalut
 
 {% block content %}
 
+{% if featured %}
 <section class="hero">
+    <div class="hero-text">
+        <p class="hero-kicker">Latest on Cinevalut</p>
+        <h1>{{ featured.title }}</h1>
+        <p class="hero-desc">{{ featured.description|truncatewords:35 }}</p>
+        <p class="card-meta">
+            <span class="chip">{{ featured.genre }}</span>
+            <span>{{ featured.release_year }}</span>
+            <span>{{ featured.duration }} min</span>
+        </p>
+        <div class="button-row">
+            <a href="{% url 'movie_detail' featured.id %}" class="btn btn-primary">See details</a>
+            <a href="{% url 'movies' %}" class="btn btn-ghost">Browse all movies</a>
+        </div>
+    </div>
 
-    <h2>Welcome to Cinevalut</h2>
-
-    <p>
-        Discover movies, music and entertainment
-        in one place.
-    </p>
-
+    {% if featured.poster %}
+    <img class="hero-poster" src="{{ featured.poster }}" alt="Poster for {{ featured.title }}">
+    {% endif %}
 </section>
-
+{% else %}
+<section class="hero">
+    <div class="hero-text">
+        <h1>Welcome to Cinevalut</h1>
+        <p class="hero-desc">Discover movies, watch trailers and share your reviews.</p>
+    </div>
+</section>
+{% endif %}
 
 <section class="movies">
+    <h2>All movies</h2>
 
-    <h2>Movies</h2>
-
-    {% if movies %}
-
-    {% for movie in movies %}
-
-    <a href="{% url 'movie_detail' movie.id %}" class="movie-link">
-
-        <div class="movie-card">
-
-            {% if movie.poster %}
-            <img src="{{ movie.poster }}" alt="{{ movie.title }}">
-            {% endif %}
-
-            <h3>{{ movie.title }}</h3>
-
-            <p>{{ movie.description }}</p>
-
-            <p>
-                <strong>Genre:</strong>
-                {{ movie.genre }}
-            </p>
-
-            <p>
-                <strong>Year:</strong>
-                {{ movie.release_year }}
-            </p>
-
-            <p>
-                <strong>Duration:</strong>
-                {{ movie.duration }} minutes
-            </p>
-
-        </div>
-
-    </a>
-
-    {% endfor %}
-
-
-
-    {% else %}
-
-    <p>No movies available.</p>
-
-    {% endif %}
-
+    <div class="movie-list">
+        {% for movie in movies %}
+        {% include '_movie_card.html' %}
+        {% empty %}
+        <p class="empty">No movies yet. Add one from the admin panel at /admin/.</p>
+        {% endfor %}
+    </div>
 </section>
 
 {% endblock %}

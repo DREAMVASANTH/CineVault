@@ -1,0 +1,29 @@
+<a href="{% url 'movie_detail' movie.id %}" class="movie-card">
+
+    <div class="poster-frame">
+        {% if movie.poster %}
+        <img src="{{ movie.poster }}" alt="Poster for {{ movie.title }}" loading="lazy">
+        {% else %}
+        <div class="poster-fallback">{{ movie.title }}</div>
+        {% endif %}
+    </div>
+
+    <div class="card-body">
+        <h3>{{ movie.title }}</h3>
+
+        <p class="card-meta">
+            <span class="chip">{{ movie.genre }}</span>
+            <span>{{ movie.release_year }}</span>
+            <span>{{ movie.duration }} min</span>
+        </p>
+
+        <p class="card-rating">
+            {% if movie.avg_rating %}
+            <span class="star">★</span> {{ movie.avg_rating|floatformat:1 }}
+            {% else %}
+            Not rated yet
+            {% endif %}
+        </p>
+    </div>
+
+</a>

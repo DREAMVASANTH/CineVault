@@ -6,25 +6,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{% block title %}Cinevalut{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
 </head>
 
 <body>
 
-    <header>
-        <h1>Cinevalut</h1>
+    <header class="site-header">
+        <a href="{% url 'home' %}" class="logo">Cinevalut</a>
 
-        <nav>
-            <a href="{% url 'home' %}">Home</a>
-            <a href="{% url 'movies' %}">Movies</a>
-            <form action="{% url 'search_movies' %}" method="GET">
-                <input type="text"
-                       name="q"
-                       placeholder="Search movies...">
-                <button type="submit">Search</button>
-            </form>
-            <a href="{% url 'about' %}">About</a>
+        <nav class="site-nav" aria-label="Main">
+            <a href="{% url 'home' %}"
+               {% if request.path in '/' %}class="active" aria-current="page" {% endif %}>Home</a>
+            <a href="{% url 'movies' %}"
+               {% if 'movies' in request.path %}class="active" aria-current="page" {% endif %}>Movies</a>
+            <a href="{% url 'about' %}"
+               {% if 'about' in request.path %}class="active" aria-current="page" {% endif %}>About</a>
         </nav>
+
+        <form class="nav-search" action="{% url 'search_movies' %}" method="GET" role="search">
+            <input type="text" name="q" placeholder="Search movies" aria-label="Search movies">
+            <button type="submit">Search</button>
+        </form>
     </header>
 
     <main>
@@ -32,8 +38,9 @@
         {% endblock %}
     </main>
 
-    <footer>
-        <p>&copy; 2026 Cinevalut</p>
+    <footer class="site-footer">
+        <p>&copy; 2026 Cinevalut. Free to browse, free to review.</p>
+        <p class="attribution">This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
     </footer>
 
 </body>

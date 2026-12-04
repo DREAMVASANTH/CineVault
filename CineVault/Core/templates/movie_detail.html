@@ -8,100 +8,82 @@
 
 <section class="movie-detail">
 
-    <h1>{{ movie.title }}</h1>
+    <a href="{% url 'movies' %}" class="back-link">Back to movies</a>
 
-    {% if movie.poster %}
-    <img src="{{ movie.poster }}"
-         alt="{{ movie.title }}"
-         class="detail-poster">
-    {% endif %}
+    <div class="detail-top">
 
-    <p>{{ movie.description }}</p>
+        {% if movie.poster %}
+        <img src="{{ movie.poster }}" alt="Poster for {{ movie.title }}" class="detail-poster">
+        {% endif %}
 
-    <div class="movie-info">
+        <div class="detail-main">
+            <h1>{{ movie.title }}</h1>
 
-        <p>
-            <strong>Genre:</strong>
-            {{ movie.genre }}
-        </p>
+            <p class="card-meta">
+                <span class="chip">{{ movie.genre }}</span>
+                <span>{{ movie.release_year }}</span>
+                <span>{{ movie.duration }} min</span>
+            </p>
 
-        <p>
-            <strong>Release Year:</strong>
-            {{ movie.release_year }}
-        </p>
+            <p class="detail-rating">
+                {% if avg_rating %}
+                <span class="star">★</span>
+                <strong>{{ avg_rating|floatformat:1 }}</strong> out of 5
+                from {{ reviews|length }} review{{ reviews|length|pluralize }}
+                {% else %}
+                No ratings yet. Be the first to review.
+                {% endif %}
+            </p>
 
-        <p>
-            <strong>Duration:</strong>
-            {{ movie.duration }} minutes
-        </p>
+            <p class="detail-desc">{{ movie.description }}</p>
+
+            <div class="button-row">
+                <a href="{% url 'add_review' movie.id %}" class="btn btn-primary">Write a review</a>
+                {% if movie.trailer %}
+                <a href="#trailer" class="btn btn-ghost">Watch trailer</a>
+                {% endif %}
+            </div>
+        </div>
 
     </div>
 
     {% if movie.trailer %}
-
-    <div class="trailer">
-
+    <div class="trailer" id="trailer">
         <h2>Trailer</h2>
-
-        <iframe width="800"
-                height="400"
-                src="{{ movie.trailer }}"
+        <iframe src="{{ movie.trailer }}"
                 title="{{ movie.title }} Trailer"
                 frameborder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allowfullscreen>
         </iframe>
-
     </div>
-
     {% endif %}
-    <section class="reviews">
 
+    <section class="reviews">
         <h2>Reviews</h2>
 
         {% for review in reviews %}
-
-        <div class="review-card">
-
-            <h3>{{ review.name }}</h3>
-
-            <p>
-                <strong>Rating:</strong>
-                {{ review.rating }}/5
-            </p>
+        <article class="review-card">
+            <div class="review-head">
+                <h3>{{ review.name }}</h3>
+                <span class="review-rating"><span class="star">★</span> {{ review.rating }}/5</span>
+            </div>
 
             <p>{{ review.comment }}</p>
 
-            <small>
-                {{ review.created_at|date:"d M Y" }}
-            </small>
-        <a href="{% url 'edit_review' review.id %}">
-            Edit
-        </a>
-
-        <a href="{% url 'delete_review' review.id %}">
-            Delete
-        </a>
-
-        </div>
-
+            <div class="review-foot">
+                <small>{{ review.created_at|date:"d M Y" }}</small>
+                <span class="review-actions">
+                    <a href="{% url 'edit_review' review.id %}">Edit</a>
+                    <a href="{% url 'delete_review' review.id %}" class="danger">Delete</a>
+                </span>
+            </div>
+        </article>
         {% empty %}
-
-        <p>No reviews yet.</p>
-
+        <p class="empty">No reviews yet. Share what you thought of {{ movie.title }}.</p>
         {% endfor %}
-
-        <a href="{% url 'add_review' movie.id %}">
-            Add a Review
-        </a>
-
     </section>
-
-
-    <a href="{% url 'home' %}">
-        ← Back to Home
-    </a>
 
 </section>
 
