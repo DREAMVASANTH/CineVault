@@ -152,4 +152,4 @@ Re-running is safe. Movies are matched on `tmdb_id` and updated, not duplicated.
 - Movie data and images from [TMDB](https://www.themoviedb.org/)
 - Fonts: Barlow and Barlow Condensed (Google Fonts)
 
-Built as a learning project, just for fun.
+Built as a learning project
